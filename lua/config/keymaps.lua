@@ -41,3 +41,13 @@ vim.keymap.set("n", "<leader>rc", "<Cmd>e ~/.config/nvim/init.lua<CR>", { desc =
 vim.keymap.set("n", "<leader>m", "<Cmd>NvimTreeFocus<CR>", { desc = "Focus on File Explorer" })
 vim.keymap.set("n", "<leader>e", "<Cmd>NvimTreeToggle<CR>", { desc = "Toggle File Explorer" })
 
+-- Python/Django specific keybindings
+vim.keymap.set("n", "<leader>pm", "<Cmd>terminal python manage.py<CR>", { desc = "Django manage.py" })
+vim.keymap.set("n", "<leader>pr", "<Cmd>terminal python manage.py runserver<CR>", { desc = "Django runserver" })
+vim.keymap.set("n", "<leader>ps", "<Cmd>terminal python manage.py shell<CR>", { desc = "Django shell" })
+vim.keymap.set("n", "<leader>pM", "<Cmd>terminal python manage.py makemigrations<CR>", { desc = "Django makemigrations" })
+vim.keymap.set("n", "<leader>pt", "<Cmd>terminal python manage.py test<CR>", { desc = "Django test" })
+vim.keymap.set("n", "<leader>pI", "<Cmd>terminal pip install -r requirements.txt<CR>", { desc = "Install requirements" })
+vim.keymap.set("n", "<leader>pf", "<Cmd>terminal python -m ruff format .<CR>", { desc = "Format Python code" })
+vim.keymap.set("n", "<leader>pl", "<Cmd>terminal python -m ruff check .<CR>", { desc = "Lint Python code" })
+

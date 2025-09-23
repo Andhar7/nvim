@@ -6,15 +6,14 @@
 --   > configs: https://github.com/creativenull/efmls-configs-nvim/tree/main
 -- ================================================================================================
 
---- @param lspconfig table The lspconfig module from nvim-lspconfig plugin
 --- @param capabilities table LSP client capabilities (from nvim-cmp)
 --- @param on_attach function Callback function executed when LSP attaches to a buffer
 --- @return nil
-return function(lspconfig, capabilities, on_attach)
+return function(capabilities, on_attach)
 	local luacheck = require("efmls-configs.linters.luacheck") -- lua linter
 	local stylua = require("efmls-configs.formatters.stylua") -- lua formatter
-	local flake8 = require("efmls-configs.linters.flake8") -- python linter
-	local black = require("efmls-configs.formatters.black") -- python formatter
+	local ruff = require("efmls-configs.linters.ruff") -- python linter (replaces flake8)
+	local ruff_format = require("efmls-configs.formatters.ruff") -- python formatter (replaces black)
 	local go_revive = require("efmls-configs.linters.go_revive") -- go linter
 	local gofumpt = require("efmls-configs.formatters.gofumpt") -- go formatter
 	local prettier = require("efmls-configs.formatters.prettier") -- ts/js/solidity/json/docker/html/css/react/svelte/vue formatter
@@ -27,7 +26,7 @@ return function(lspconfig, capabilities, on_attach)
 	-- local clang-format = require("efmls-configs.formatters.clang-format") -- c/cpp formatter
 	local solhint = require("efmls-configs.linters.solhint") -- solidity linter
 
-	lspconfig.efm.setup({
+	vim.lsp.config("efm", {
 		on_attach = on_attach,
 		capabilities = capabilities,
 		filetypes = {
@@ -73,7 +72,7 @@ return function(lspconfig, capabilities, on_attach)
 				jsonc = { eslint_d, fixjson },
 				lua = { luacheck, stylua },
 				markdown = { prettier },
-				python = { flake8, black },
+				python = { ruff, ruff_format },
 				sh = { shellcheck, shfmt },
 				solidity = { solhint, prettier },
 				svelte = { eslint_d, prettier },
@@ -83,4 +82,5 @@ return function(lspconfig, capabilities, on_attach)
 			},
 		},
 	})
+	vim.lsp.enable("efm")
 end

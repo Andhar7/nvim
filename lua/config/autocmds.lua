@@ -42,3 +42,47 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 	end,
 })
 
+-- Python-specific autocmds
+local python_group = vim.api.nvim_create_augroup("Python", {})
+vim.api.nvim_create_autocmd("FileType", {
+	group = python_group,
+	pattern = "python",
+	callback = function()
+		vim.opt_local.tabstop = 4
+		vim.opt_local.shiftwidth = 4
+		vim.opt_local.softtabstop = 4
+		vim.opt_local.expandtab = true
+		vim.opt_local.textwidth = 88 -- Black's line length
+	end,
+})
+
+-- Django template autocmds
+local django_group = vim.api.nvim_create_augroup("Django", {})
+vim.api.nvim_create_autocmd({"BufRead", "BufNewFile"}, {
+	group = django_group,
+	pattern = "*/templates/*.html",
+	callback = function()
+		vim.bo.filetype = "htmldjango"
+	end,
+})
+
+vim.api.nvim_create_autocmd({"BufRead", "BufNewFile"}, {
+	group = django_group,
+	pattern = {"*.html", "*.htm"},
+	callback = function()
+		local path = vim.fn.expand("%:p")
+		if string.find(path, "templates") then
+			vim.bo.filetype = "htmldjango"
+		end
+	end,
+})
+
+-- Set up proper commenting for Django templates
+vim.api.nvim_create_autocmd("FileType", {
+	group = django_group,
+	pattern = "htmldjango",
+	callback = function()
+		vim.bo.commentstring = "{# %s #}"
+	end,
+})
+
