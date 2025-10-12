@@ -14,14 +14,20 @@ return function(capabilities, on_attach)
 	local stylua = require("efmls-configs.formatters.stylua") -- lua formatter
 	local ruff = require("efmls-configs.linters.ruff") -- python linter (replaces flake8)
 	local ruff_format = require("efmls-configs.formatters.ruff") -- python formatter (replaces black)
+<<<<<<< HEAD
 	local black = require("efmls-configs.formatters.black") -- python formatter (backup)
 	local mypy = require("efmls-configs.linters.mypy") -- python type checker
+=======
+	local go_revive = require("efmls-configs.linters.go_revive") -- go linter
+	local gofumpt = require("efmls-configs.formatters.gofumpt") -- go formatter
+>>>>>>> 7ae8429ce450d6b92411f45ec2109a65abf3ca05
 	local prettier = require("efmls-configs.formatters.prettier") -- ts/js/solidity/json/docker/html/css/react/svelte/vue formatter
 	local eslint_d = require("efmls-configs.linters.eslint_d") -- ts/js/solidity/json/react/svelte/vue linter
 	local fixjson = require("efmls-configs.formatters.fixjson") -- json formatter
 	local shellcheck = require("efmls-configs.linters.shellcheck") -- bash linter
 	local shfmt = require("efmls-configs.formatters.shfmt") -- bash formatter
 	local hadolint = require("efmls-configs.linters.hadolint") -- docker linter
+<<<<<<< HEAD
 	local solhint = require("efmls-configs.linters.solhint") -- solidity linter
 
 	-- Optional Go tools (only if available)
@@ -37,6 +43,12 @@ return function(capabilities, on_attach)
 	end
 
 	-- Use new vim.lsp.config API for Nvim 0.11+
+=======
+	-- local cpplint = require("efmls-configs.linters.cpplint") -- c/cpp linter
+	-- local clang-format = require("efmls-configs.formatters.clang-format") -- c/cpp formatter
+	local solhint = require("efmls-configs.linters.solhint") -- solidity linter
+
+>>>>>>> 7ae8429ce450d6b92411f45ec2109a65abf3ca05
 	vim.lsp.config("efm", {
 		on_attach = on_attach,
 		capabilities = capabilities,
@@ -60,7 +72,10 @@ return function(capabilities, on_attach)
 			"typescript",
 			"typescriptreact",
 			"vue",
+<<<<<<< HEAD
 			"yaml",
+=======
+>>>>>>> 7ae8429ce450d6b92411f45ec2109a65abf3ca05
 		},
 		init_options = {
 			documentFormatting = true,
@@ -71,11 +86,20 @@ return function(capabilities, on_attach)
 			completion = true,
 		},
 		settings = {
+<<<<<<< HEAD
 			rootMarkers = { ".git/" },
 			languages = {
 				css = { prettier },
 				docker = { hadolint, prettier },
 				go = go_tools, -- Use available Go tools
+=======
+			languages = {
+				-- c = { clang-format, cpplint },
+				-- cpp = { clang-format, cpplint },
+				css = { prettier },
+				docker = { hadolint, prettier },
+				go = { gofumpt, go_revive },
+>>>>>>> 7ae8429ce450d6b92411f45ec2109a65abf3ca05
 				html = { prettier },
 				javascript = { eslint_d, prettier },
 				javascriptreact = { eslint_d, prettier },
@@ -83,14 +107,21 @@ return function(capabilities, on_attach)
 				jsonc = { eslint_d, fixjson },
 				lua = { luacheck, stylua },
 				markdown = { prettier },
+<<<<<<< HEAD
 				python = { ruff, ruff_format, mypy },
+=======
+				python = { ruff, ruff_format },
+>>>>>>> 7ae8429ce450d6b92411f45ec2109a65abf3ca05
 				sh = { shellcheck, shfmt },
 				solidity = { solhint, prettier },
 				svelte = { eslint_d, prettier },
 				typescript = { eslint_d, prettier },
 				typescriptreact = { eslint_d, prettier },
 				vue = { eslint_d, prettier },
+<<<<<<< HEAD
 				yaml = { prettier },
+=======
+>>>>>>> 7ae8429ce450d6b92411f45ec2109a65abf3ca05
 			},
 		},
 	})

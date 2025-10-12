@@ -38,6 +38,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 		if vim.tbl_isempty(efm) then
 			return
 		end
+<<<<<<< HEAD
 		
 		-- Use synchronous formatting to ensure completion before save
 		local params = vim.lsp.util.make_formatting_params()
@@ -46,6 +47,9 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 		if result and result[1] and result[1].result then
 			vim.lsp.util.apply_text_edits(result[1].result, 0, "utf-8")
 		end
+=======
+		vim.lsp.buf.format({ name = "efm", async = true })
+>>>>>>> 7ae8429ce450d6b92411f45ec2109a65abf3ca05
 	end,
 })
 
@@ -93,6 +97,7 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+<<<<<<< HEAD
 -- Debug command to check which formatters are active
 vim.api.nvim_create_user_command("FormatDebug", function()
 	local buf = vim.api.nvim_get_current_buf()
@@ -239,3 +244,5 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 -- Disable old format-on-save autocommands to prevent conflicts
 vim.api.nvim_create_augroup("FormatOnSaveGroup", { clear = true })
 vim.api.nvim_create_augroup("PrettierFormat", { clear = true })
+=======
+>>>>>>> 7ae8429ce450d6b92411f45ec2109a65abf3ca05

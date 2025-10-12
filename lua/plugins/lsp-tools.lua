@@ -6,6 +6,7 @@
 return {
 	-- Mason for LSP/DAP/Linter installer & manager
 	{
+<<<<<<< HEAD
 		"williamboman/mason.nvim",
 		lazy = false,
 		priority = 100,
@@ -102,6 +103,16 @@ return {
 		},
 	},
 
+=======
+		"mason-org/mason.nvim",
+		opts = {},
+		config = function()
+			require("utils.diagnostics").setup()
+			require("servers")
+		end,
+	},
+
+>>>>>>> 7ae8429ce450d6b92411f45ec2109a65abf3ca05
 	-- Preconfigured EFM Language Server setups for linters/formatters
 	{
 		"creativenull/efmls-configs-nvim",

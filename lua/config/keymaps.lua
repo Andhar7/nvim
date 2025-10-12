@@ -51,6 +51,7 @@ vim.keymap.set("n", "<leader>pI", "<Cmd>terminal pip install -r requirements.txt
 vim.keymap.set("n", "<leader>pf", "<Cmd>terminal python -m ruff format .<CR>", { desc = "Format Python code" })
 vim.keymap.set("n", "<leader>pl", "<Cmd>terminal python -m ruff check .<CR>", { desc = "Lint Python code" })
 
+<<<<<<< HEAD
 -- Manual formatting commands (backup options)
 vim.keymap.set("n", "<leader>fm", function()
 	local filetype = vim.bo.filetype
@@ -257,3 +258,5 @@ vim.keymap.set("n", "<leader>st", function()
 	print("Type Tab or Enter to expand the rafce snippet")
 end, { desc = "Test rafce snippet" })
 
+=======
+>>>>>>> 7ae8429ce450d6b92411f45ec2109a65abf3ca05

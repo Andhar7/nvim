@@ -41,9 +41,14 @@ return {
 
 			formatting = {
 				format = lspkind.cmp_format({
+<<<<<<< HEAD
 					mode = "symbol_text",
 					maxwidth = 50,
 					ellipsis_char = "...",
+=======
+					before = require("tailwind-tools.cmp").lspkind_format,
+					mode = "symbol_text",
+>>>>>>> 7ae8429ce450d6b92411f45ec2109a65abf3ca05
 					menu = {
 						codeium = "",
 						luasnip = "",
@@ -61,6 +66,7 @@ return {
 				["<C-f>"] = cmp.mapping.scroll_docs(4),
 				["<C-Space>"] = cmp.mapping.complete(),
 				["<C-e>"] = cmp.mapping.abort(),
+<<<<<<< HEAD
 				["<CR>"] = cmp.mapping(function(fallback)
 					if cmp.visible() then
 						if luasnip.expandable() then
@@ -101,6 +107,18 @@ return {
 				{ name = "buffer", priority = 500 },
 				{ name = "path", priority = 400 },
 				{ name = "nvim_lsp_signature_help", priority = 300 },
+=======
+				["<CR>"] = cmp.mapping.confirm({ select = false }),
+			}),
+
+			sources = {
+				{ name = "codeium" },
+				{ name = "luasnip" },
+				{ name = "nvim_lsp" },
+				{ name = "buffer" },
+				{ name = "path" },
+				{ name = "nvim_lsp_signature_help" },
+>>>>>>> 7ae8429ce450d6b92411f45ec2109a65abf3ca05
 			},
 		})
 	end,
